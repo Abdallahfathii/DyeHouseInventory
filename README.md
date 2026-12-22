@@ -1,40 +1,45 @@
-# نظام إدارة مخازن المصبغة (DyeHouseInventory)
+# DyeHouseInventory | نظام إدارة مخازن المصبغة
 
-تطبيق مكتبي لإدارة حركة الأصناف داخل مخازن المصبغة، تم تطويره باستخدام **C# Windows Forms** مع **Microsoft SQL Server**، ويستخدم **Crystal Reports** لعرض وطباعة التقارير.
+تطبيق مكتبي لإدارة مخازن المصبغة ومتابعة حركة الأصناف، تم تطويره باستخدام **C# Windows Forms** و **.NET Framework 4.8**، مع **Microsoft SQL Server** و **ADO.NET**، وطباعة التقارير باستخدام **SAP Crystal Reports**.
 
-> **حالة المستودع:** هذا المستودع يحتاج إلى رفع ملفات المشروع المصدرية وملفات التقارير والصور الفعلية حتى يصبح قابلًا للتحميل والبناء. ملف README يشرح النظام وإعداداته، لكنه لا يغني عن ملفات الحل البرمجية.
+## مميزات النظام
 
-## نبذة عن النظام
-
-يساعد النظام على تسجيل ومتابعة الوارد والمنصرف ومعرفة الرصيد الحالي للأصناف في المخازن، مع دعم وحدات القياس المختلفة.
-
-## الوظائف الرئيسية
-
-- إدارة المخازن وتفعيلها أو إيقافها.
-- إدارة الأصناف وربط كل صنف بالمخزن والوحدة.
+- إدارة المخازن والأصناف.
+- إدارة الموردين والعملاء.
 - تسجيل أذون التوريد (الوارد) وتفاصيل الأصناف والكميات.
-- تسجيل أذون الصرف (المنصرف) وتفاصيل الأصناف والكميات.
-- تعديل وحذف الأذون المسجلة وفق قواعد النظام.
-- مراجعة أرصدة الأصناف بناءً على إجمالي الوارد مطروحًا منه إجمالي المنصرف.
-- التحقق من الرصيد المتاح قبل اعتماد الصرف.
-- دعم وحدات القياس مثل الكيلوجرام (كجم) والمتر.
-- طباعة التقارير باستخدام Crystal Reports.
+- تسجيل أذون الصرف (المنصرف) مع التحقق من الرصيد المتاح.
+- البحث عن الأذون السابقة وتعديلها وحذفها وفق قواعد التحقق الموجودة في التطبيق.
+- عرض أرصدة الأصناف حسب المخزن؛ الرصيد = إجمالي الوارد − إجمالي المنصرف.
+- دعم وحدتي القياس KG و Meter.
+- طباعة تقارير أذون التوريد والصرف وأرصدة المخازن.
 
-## التقنيات المستخدمة
+## التقنيات
 
 | التقنية | الاستخدام |
 |---|---|
 | C# | لغة البرمجة |
-| Windows Forms | واجهة المستخدم المكتبية |
-| .NET Framework / .NET | بيئة تشغيل التطبيق (تُحدد وفق ملف المشروع عند رفعه) |
-| Microsoft SQL Server | قاعدة البيانات |
-| ADO.NET | الاتصال بقاعدة البيانات وتنفيذ الاستعلامات |
-| Crystal Reports | تصميم وعرض وطباعة التقارير |
+| Windows Forms | واجهة المستخدم |
+| .NET Framework 4.8 | إطار العمل |
+| SQL Server | قاعدة البيانات |
+| ADO.NET | الاتصال بقاعدة البيانات |
+| Crystal Reports | التقارير والطباعة |
 | Visual Studio 2022 | بيئة التطوير |
 
-## التقارير
+## الشاشات
 
-التقارير المصممة للنظام:
+- MainForm — القائمة الرئيسية.
+- WarehousesForm — إدارة المخازن.
+- ItemsForm — إدارة الأصناف.
+- SuppliersForm — إدارة الموردين.
+- CustomerForm — إدارة العملاء.
+- ReceiptForm — أذون التوريد.
+- IssueForm — أذون الصرف.
+- StockBalanceForm — أرصدة المخازن.
+- ReportViewerForm — عرض التقارير.
+
+## تقارير Crystal Reports
+
+توجد ملفات التقارير داخل مجلد `Reports`:
 
 - `ReceiptReport.rpt` — تقرير إذن التوريد.
 - `IssueReport.rpt` — تقرير إذن الصرف.
@@ -42,75 +47,81 @@
 
 ## قاعدة البيانات
 
-تشمل قاعدة البيانات جداول أساسية لإدارة البيانات، من بينها:
+ملفات SQL موجودة داخل `Database`:
 
-- `Warehouses`
-- `Items`
-- `Suppliers`
-- `Customers`
-- `ReceiptHeaders` و `ReceiptDetails`
-- `IssueHeaders` و `IssueDetails`
+- `CreateDatabase.sql` — إنشاء قاعدة البيانات والجداول والـ Views.
+- `Tests.sql` — اختبارات قاعدة البيانات.
+- `TEST_CHECKLIST.md` — قائمة اختبار يدوي للتطبيق.
 
-كما يعتمد عرض الأرصدة على View باسم `vw_StockBalance`.
+الجداول الرئيسية: `Warehouses`, `Items`, `Suppliers`, `Customers`, `ReceiptHeaders`, `ReceiptDetails`, `IssueHeaders`, `IssueDetails`.
 
-> يجب رفع ملف إنشاء قاعدة البيانات أو ملفات SQL الخاصة بالجداول والعلاقات والـ View مع ملفات المشروع حتى يمكن إعادة إنشاء قاعدة البيانات بسهولة.
+Views: `vw_StockBalance`, `vw_IssueReport`, `vw_ReceiptReport`.
 
 ## متطلبات التشغيل
 
 1. Windows.
-2. Visual Studio 2022 مع workload الخاص بـ .NET Desktop Development.
-3. Microsoft SQL Server (ويُفضل SQL Server 2022).
-4. SQL Server Management Studio لإدارة قاعدة البيانات.
-5. إصدار Crystal Reports for Visual Studio المتوافق مع إصدار المشروع ومعمارية البناء.
+2. Visual Studio 2022 مع workload **.NET desktop development**.
+3. .NET Framework 4.8 Developer Pack / Targeting Pack.
+4. SQL Server و SQL Server Management Studio.
+5. SAP Crystal Reports for Visual Studio المتوافق مع مراجع المشروع، بالإضافة إلى Runtime المناسب.
+6. تشغيل التطبيق على منصة **x64**؛ إعدادات المشروع الحالية تستهدف x64.
 
-## خطوات الإعداد والتشغيل
+## طريقة الإعداد
 
-1. استنساخ المستودع:
-   ```bash
-   git clone https://github.com/Abdallahfathii/DyeHouseInventory.git
+1. افتح `DyeHouseInventory.sln` في Visual Studio 2022.
+2. افتح SQL Server Management Studio وشغّل `Database/CreateDatabase.sql` لإنشاء قاعدة البيانات `DyeHouseInventoryDB`.
+3. راجع Connection String في `App.config`. القيمة الافتراضية الحالية تستخدم SQL Express المحلي:
+   ```xml
+   Data Source=.\\SQLEXPRESS;
+   Initial Catalog=DyeHouseInventoryDB;
+   Integrated Security=True;
+   TrustServerCertificate=True;
    ```
-2. فتح ملف الحل `.sln` باستخدام Visual Studio 2022 (بعد رفعه إلى المستودع).
-3. إنشاء قاعدة البيانات وتشغيل ملفات SQL الخاصة بالمشروع.
-4. ضبط Connection String في إعدادات التطبيق ليتوافق مع اسم السيرفر وقاعدة البيانات لديك.
-5. التأكد من تثبيت Crystal Reports runtime/developer version المتوافق مع المشروع.
-6. استعادة حزم NuGet إن وجدت، ثم تنفيذ Rebuild Solution.
-7. تشغيل التطبيق وتجربة الشاشات والتقارير.
+   غيّر `Data Source` إذا كان اسم SQL Server instance لديك مختلفًا.
+4. تأكد من تثبيت Crystal Reports والمراجع المطلوبة.
+5. اختر منصة x64 ثم نفّذ **Rebuild Solution**.
+6. شغّل التطبيق واختبر الشاشات والتقارير.
 
-## إعدادات الاتصال بقاعدة البيانات
-
-لا ترفع كلمات المرور أو بيانات الاتصال الشخصية إلى GitHub. استخدم إعدادات محلية أو ملف إعدادات مستثنى من Git، واحتفظ بنسخة آمنة من بيانات الاتصال.
-
-## بنية الملفات المتوقعة
-
-بعد رفع ملفات المشروع، يُفضّل تنظيم المستودع بالشكل التالي (قد تختلف الأسماء الفعلية حسب بنية الحل):
+## بنية المشروع
 
 ```text
-DyeHouseInventory/
-├── Forms/
-├── Reports/
-│   ├── ReceiptReport.rpt
-│   ├── IssueReport.rpt
-│   └── StockBalanceReport.rpt
+DyehouseWinForms/
 ├── Database/
-│   └── *.sql
-├── Screenshots/
+│   ├── CreateDatabase.sql
+│   ├── Tests.sql
+│   └── TEST_CHECKLIST.md
+├── Forms/
+│   ├── CustomerForm
+│   ├── IssueForm
+│   ├── ItemsForm
+│   ├── MainForm
+│   ├── ReceiptForm
+│   ├── ReportViewerForm
+│   ├── StockBalanceForm
+│   ├── SuppliersForm
+│   └── WarehousesForm
+├── Reports/
+│   ├── IssueReport.rpt
+│   ├── ReceiptReport.rpt
+│   └── StockBalanceReport.rpt
 ├── App.config
-├── DyeHouseInventory.sln
-├── .gitignore
-└── README.md
+├── Db.cs
+├── Util.cs
+├── Program.cs
+├── DyeHouseInventory.csproj
+└── DyeHouseInventory.sln
 ```
 
-## ملاحظات قبل النشر
+## ملاحظات
 
-- لا ترفع مجلدات `bin/` أو `obj/` أو `.vs/`.
-- لا ترفع ملفات قواعد بيانات تحتوي على بيانات حقيقية أو معلومات سرية.
-- لا ترفع كلمات المرور أو مفاتيح الاتصال.
-- أضف صورًا حقيقية من شاشات التطبيق والتقارير داخل مجلد `Screenshots/` بعد التأكد من أنها لا تحتوي على بيانات حساسة.
+- مجلدات `.vs`, `bin`, و `obj` وملفات `*.user` و `*.suo` ملفات بيئة/ناتج بناء ولا يلزم رفعها إلى GitHub.
+- لا ترفع كلمات مرور أو بيانات اتصال سرية أو بيانات مخزون حقيقية.
+- قائمة الاختبار `Database/TEST_CHECKLIST.md` تشير إلى ملف Migration باسم `Migration_001_Customers.sql`، لكن هذا الملف غير موجود في النسخة المرفوعة؛ قاعدة البيانات الأساسية تنشئ جدول `Customers` بالفعل داخل `CreateDatabase.sql`. راجع القائمة قبل الاعتماد عليها كخطوات إعداد.
+- مجلد Screenshots غير موجود في الأرشيف الحالي؛ أضف صورًا فعلية للشاشات والتقارير بعد إزالة أي بيانات شخصية أو حساسة.
 
 ## المطور
 
-**Abdallah Fathii**
-
+**Abdallah Fathii**  
 GitHub: [@Abdallahfathii](https://github.com/Abdallahfathii)
 
 ---
